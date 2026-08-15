@@ -1,6 +1,6 @@
 
-"""
-import random event
+
+import random 
 import json
 import os
 import time
@@ -22,7 +22,7 @@ def show_welcometogame():
     print("Guess it before you run out of chances!")
     print("Tip: Type 'hint' instead of a number for a clue")
     print("(Using a hint costs you one attempt that make you lose a chance).")
-    print("-" * 415)
+    print("-" * 45)
 
 
 def load_high_scores():
@@ -43,7 +43,7 @@ def save_high_scores(scores):
         print("(Warning: could not save high scores to disk.)")
 
 
-def get_difficulty level():
+def get_difficulty_level():
     print("\nPlease select the difficulty level\n:")
     print("1. Easy (7 chances)")
     print("2. Medium (4 chances)")
@@ -52,7 +52,7 @@ def get_difficulty level():
     while True:
         choice = input("Enter your desired choice: ").strip()
         if choice in DIFFICULTIES:
-            name, chances = DIFFICULTIES Level[choice]
+            name, chances = DIFFICULTIES[choice]
             print(f"Great! You have selected the {name} difficulty level.")
             return name, chances
         print("Invalid choice. Please enter 1, 2,3 or 4.")
@@ -75,8 +75,8 @@ def get_hint(secret_number, previous_guesses):
 
 
 def get_guess(remaining, secret_number, previous_guesses, hint_used):
-    """
-    while True:
+    
+ while True:
         raw = input(f"Enter your guess ({remaining} chances left): ").strip().lower()
 
         if raw == "hint":
@@ -91,15 +91,15 @@ def get_guess(remaining, secret_number, previous_guesses, hint_used):
             continue
 
         guess = int(raw)
-        if guess < 1 or guess > 100:
-            print("Your guess must be between 1 and 100.")
+        if guess < 1 or guess > 200:
+            print("Your guess must be between 1 and 200.")
             continue
 
         return guess, hint_used
 
 
 def play_round(difficulty_name, max_attempts, high_scores):
-    """Play a single round of the game. Returns True if the user wants to continue."""
+    "Play a single round of the game. Returns True if the user wants to continue."
     secret_number = random.randint(1, 100)
     attempts = 0
     previous_guesses = []
@@ -142,9 +142,8 @@ def play_round(difficulty_name, max_attempts, high_scores):
 
     print(f"\nOut of chances! The correct number was {secret_number}. Better luck next time!")
 
-
 def ask_play_again():
-    """Ask the user if they want to play another round."""
+    "Ask the user if they want to play another round. "
     while True:
         answer = input("\nWould you like to play again? (Y/N): ").strip().upper()
         if answer in ("Y", "YES"):
@@ -155,7 +154,7 @@ def ask_play_again():
 
 
 def main():
-    show_welcome()
+    show_welcometogame()
     high_scores = load_high_scores()
 
     playing = True
@@ -165,7 +164,6 @@ def main():
         playing = ask_play_again()
 
     print("\nThanks for playing! Goodbye.")
-
 
 if __name__ == "__main__":
     main()
