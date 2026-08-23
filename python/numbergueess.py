@@ -91,8 +91,8 @@ def get_guess(remaining, secret_number, previous_guesses, hint_used):
             continue
 
         guess = int(raw)
-        if guess < 1 or guess > 200:
-            print("Your guess must be between 1 and 200.")
+        if guess < 1 or guess > 50:
+            print("Your guess must be between 1 and 50.")
             continue
 
         return guess, hint_used
@@ -117,7 +117,7 @@ def play_round(difficulty_name, max_attempts, high_scores):
         guess, hint_used = get_guess(remaining, secret_number, previous_guesses, hint_used)
 
         if guess is None:
-            # A hint was used; it costs an attempt.
+       
             attempts += 1
             continue
 
